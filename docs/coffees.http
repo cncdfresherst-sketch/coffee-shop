@@ -1,0 +1,18 @@
+@baseUrl = http://localhost:3000
+
+### ดูรายการกาแฟทั้งหมด
+GET {{baseUrl}}/coffees
+
+### เพิ่มกาแฟใหม่ (คาดหวัง 201 Created)
+POST {{baseUrl}}/coffees
+Content-Type: application/json
+
+{
+  "name": "Matcha",
+  "price": 75,
+  "type": "frappe",
+  "available": true
+}
+
+### ขอรหัสที่ไม่มี (คาดหวัง 404 Not Found)
+GET {{baseUrl}}/coffees/999
