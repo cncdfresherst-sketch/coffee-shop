@@ -1,10 +1,21 @@
 @baseUrl = http://localhost:3000
 
 ### ดูรายการกาแฟทั้งหมด
-GET {{baseUrl}}/coffees
+GET {{baseUrl}}/api/coffees
+
+### ดูกาแฟตาม ID
+GET {{baseUrl}}/api/coffees/1
+
+### เปลี่ยนสถานะกาแฟเป็นไม่พร้อมขาย (คาดหวัง 200 OK)
+PATCH {{baseUrl}}/api/coffees/1
+Content-Type: application/json
+
+{
+  "available": false
+}
 
 ### เพิ่มกาแฟใหม่ (คาดหวัง 201 Created)
-POST {{baseUrl}}/coffees
+POST {{baseUrl}}/api/coffees
 Content-Type: application/json
 
 {
@@ -15,4 +26,4 @@ Content-Type: application/json
 }
 
 ### ขอรหัสที่ไม่มี (คาดหวัง 404 Not Found)
-GET {{baseUrl}}/coffees/999
+GET {{baseUrl}}/api/coffees/999

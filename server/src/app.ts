@@ -29,11 +29,11 @@ export function resetCoffees(): void {
 export const app = express()
 app.use(express.json())
 
-app.get('/coffees', (_req: Request, res: Response) => {
+app.get(['/coffees', '/api/coffees'], (_req: Request, res: Response) => {
   res.status(200).json(coffees)
 })
 
-app.get('/coffees/:id', (req: Request<{ id: string }>, res: Response) => {
+app.get(['/coffees/:id', '/api/coffees/:id'], (req: Request<{ id: string }>, res: Response) => {
   const id = Number(req.params.id)
   const coffee = coffees.find((item) => item.id === id)
 
@@ -44,7 +44,25 @@ app.get('/coffees/:id', (req: Request<{ id: string }>, res: Response) => {
   return res.status(200).json(coffee)
 })
 
-app.post('/coffees', (req: Request, res: Response) => {
+app.patch(['/coffees/:id', '/api/coffees/:id'], (req: Request<{ id: string }>, res: Response) => {
+  const id = Number(req.params.id)
+  const coffee = coffees.find((item) => item.id === id)
+
+  if (!Number.isInteger(id) || !coffee) {
+    return res.status(404).json({ message: `ไม่พบกาแฟ id ${req.params.id}` })
+  }
+
+  const body: unknown = req.body
+  if (typeof body !== 'object' || body === null || !('available' in body) ||
+      typeof body.available !== 'boolean') {
+    return res.status(400).json({ message: 'ต้องส่ง available เป็น true หรือ false' })
+  }
+
+  coffee.available = body.available
+  return res.status(200).json(coffee)
+})
+
+app.post(['/coffees', '/api/coffees'], (req: Request, res: Response) => {
   const body: unknown = req.body
   if (typeof body !== 'object' || body === null) {
     return res.status(400).json({ message: 'ข้อมูลกาแฟไม่ถูกต้อง' })
